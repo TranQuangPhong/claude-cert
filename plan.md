@@ -41,6 +41,6 @@ Open: make "next level" measurable (target role / date). It sets the weight betw
    backend experience. That leaves two tracks: booking as the vehicle + DSA in Go.
 
 ## Next step
-2. Week 4 of claude-cert/study-plan.md: D5 online quality, then D7, D8 and Lab 2, before practice exam 1.
+2. Practice exam 1, then Lab 2 (order decided 2026-12-23). All Week 4 topics (D5, D7, D8) are done.
    Weeks 1 to 3 are done (2026-12-20) except one admin item: find the source for practice exam 2.
    Practice exam 1 is already built (link in study-plan.md, Week 4): don't offer to build it. I take it on Thu 24 Dec.

@@ -124,14 +124,14 @@ D7
       least-privilege tools, audit logs
 
 D8 (light review)
-- [ ] Parallel agents on worktrees, task split, merge/conflict strategy, fleet telemetry
-- [ ] AI code review in shadow mode, calibrated against human review before it gates merges
-- [ ] Unattended agents: goal / schedule / event-driven (CI incident first response), checkpoints, escalation;
+- [x] Parallel agents on worktrees, task split, merge/conflict strategy, fleet telemetry
+- [x] AI code review in shadow mode, calibrated against human review before it gates merges
+- [x] Unattended agents: goal / schedule / event-driven (CI incident first response), checkpoints, escalation;
       headless mode, GitHub Actions
-- [ ] Org-wide config: managed settings, MCP allowlists, telemetry, gateway routing, governance for shared
+- [x] Org-wide config: managed settings, MCP allowlists, telemetry, gateway routing, governance for shared
       prompts / Skills / MCP servers
 
-- [ ] Lab 2 (~3 h): 10-20 eval cases for the assistant with a judge checked against your own labels; then a
+- [ ] Lab 2 (~3 h; after practice exam 1, decided 2026-12-23): 10-20 eval cases for the assistant with a judge checked against your own labels; then a
       red-team ticket with hidden instructions -> add a recipient allowlist or approval on `send_email`, scope
       `lookup_booking` to the ticket's own booking, add an audit log
 - [x] By Sat 19 Dec: ask Claude to build practice exam 1: 70 items weighted by the blueprint, in the style of the

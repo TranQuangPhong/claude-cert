@@ -1,0 +1,417 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><title>CCDV-P Study Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style id="app-style">
+/* Layout: one reading column; header with live progress and countdown, exam facts, overview, area weights, five dated week checklists, tips. */
+:root{
+  --bg:#f8f5f6; --surface:#ffffff; --fg:#22161a; --muted:#6a5a60; --line:#e6dde0;
+  --accent:#972b48; --accent-soft:#f6e0e6; --track:#eee5e8;
+  --good:#1f7a3d; --good-soft:#dcf1e2; --warn:#9a5b00; --warn-soft:#fbecd2; --neutral-soft:#efe9eb;
+  --font-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141012; --surface:#1c1619; --fg:#eee4e7; --muted:#a8979d; --line:#2f2529;
+    --accent:#f08aa5; --accent-soft:#3a1d27; --track:#2a2125;
+    --good:#6fd394; --good-soft:#15301f; --warn:#f1b754; --warn-soft:#3a2b10; --neutral-soft:#261e22;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141012; --surface:#1c1619; --fg:#eee4e7; --muted:#a8979d; --line:#2f2529;
+  --accent:#f08aa5; --accent-soft:#3a1d27; --track:#2a2125;
+  --good:#6fd394; --good-soft:#15301f; --warn:#f1b754; --warn-soft:#3a2b10; --neutral-soft:#261e22;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--font-body);}
+.wrap{max-width:780px;margin:0 auto;padding-block:36px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:40px}
+.wrap>*{min-width:0}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.9rem,5vw,2.5rem);line-height:1.1;font-weight:700}
+h2{font-size:1.25rem;font-weight:600;line-height:1.25}
+h3{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:2px}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--neutral-soft);padding:.05em .35em;border-radius:4px;white-space:nowrap}
+.eyebrow{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--accent)}
+.top{display:grid;gap:14px}
+.lede{color:var(--muted);max-width:62ch}
+.progress{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:6px}
+.prog-row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+.prog-count{font-family:var(--font-display);font-size:1.15rem;font-weight:600;font-variant-numeric:tabular-nums}
+.status{font-size:.82rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.status[data-s="saved"]::before{background:var(--good)}
+.status[data-s="pending"]::before,.status[data-s="saving"]::before,.status[data-s="slow"]::before,.status[data-s="failed"]::before{background:var(--warn)}
+.bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}
+.coverage{font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px}
+.coverage strong{color:var(--fg);font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+.fact{background:var(--surface);padding:12px 14px;display:grid;gap:2px}
+.fact dt{font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.fact dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.section{display:grid;gap:14px}
+.areas{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.area{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.area-name{font-weight:500}
+.area-w{font-family:var(--font-mono);font-size:.85rem;font-variant-numeric:tabular-nums;text-align:right}
+.area-bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--track);overflow:hidden}
+.area-bar span{display:block;height:100%;background:var(--accent);opacity:.75;border-radius:99px}
+.area-note{grid-column:1/-1;font-size:.86rem;color:var(--muted);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.pill{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:99px;background:var(--neutral-soft);color:var(--muted)}
+.pill.gap{background:var(--warn-soft);color:var(--warn)}
+.pill.strong{background:var(--good-soft);color:var(--good)}
+.weeks{display:grid;gap:20px}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px;display:grid;gap:12px}
+.week.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.week-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:start}
+.week-no{font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.now{font-size:.66rem;letter-spacing:.07em;padding:1px 7px;border-radius:99px;background:var(--accent);color:var(--surface)}
+.week-count{grid-row:1/span 2;grid-column:2;font-family:var(--font-mono);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.week.complete .week-count{color:var(--good);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--fg)}
+.chip b{font-family:var(--font-mono);font-weight:500;margin-left:4px}
+.items{list-style:none;margin:0;padding:0}
+.items li{border-top:1px solid var(--line)}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:10px 0;cursor:pointer}
+.item input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.item input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.item input:disabled{cursor:not-allowed}
+.item-text{min-width:0}
+.item-text code{white-space:normal}
+li.done .item-text{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line);text-decoration-thickness:1px}
+.tag{display:inline-block;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;padding:1px 6px;border-radius:4px;background:var(--warn-soft);color:var(--warn);margin-right:8px;vertical-align:1px}
+.tag.ref{background:var(--neutral-soft);color:var(--muted)}
+.tag.key{background:var(--accent-soft);color:var(--accent)}
+.list{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.list li::marker{color:var(--accent)}
+.list strong{font-weight:600}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 36px}
+.overview>*{min-width:0}
+.foot{font-size:.82rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px}
+.foot ul{margin:0;padding-left:1.1em}
+@media (prefers-reduced-motion: reduce){.bar-fill{transition:none}}
+</style>
+<div id="app"></div>
+<script type="application/json" id="state">{"done":{"p1-book":true}}</script>
+<script id="app-script">
+(function(){
+  /* item flags: 1 = Lab, 2 = Refresher, 3 = Key date */
+  var WEEKS=[
+    {n:1,dates:'27 Nov – 3 Dec',start:'2026-11-27',end:'2026-12-03',title:'Foundations refresher, then production reliability',weight:20,areas:[['Production Integration, Reliability & Knowledge Grounding',20]],items:[
+      ['p1-book','Book the exam for 31 Dec now: check that Pearson lists CCDV-P and that the slot exists',3],
+      ['p1-guide','Read the official exam guide (v1.0, Nov 2026) and its sample questions; start the Partner Academy CCDV-P prep path'],
+      ['f-api','Messages API basics, streaming, and every stop reason: `end_turn`, `max_tokens`, `tool_use`, `pause_turn`, `refusal`',2],
+      ['f-cost','Prompt caching, token counting, model tiers and the `effort` setting',2],
+      ['f-tools','Tool use, structured output, MCP basics, and Agent SDK vs Managed Agents',2],
+      ['p1-stop','Handle failures by cause: back off on 429/529, raise the output budget on `max_tokens`, route `refusal` to a fallback or safety path'],
+      ['p1-idem','Idempotent requests and tools, timeouts, and retries that don’t multiply cost'],
+      ['p1-scale','Throughput at scale: rate-limit headers, queues and backpressure, Message Batches for work that can wait'],
+      ['p1-change','Change management: version prompts, tools and MCP servers; roll out model migrations behind an eval'],
+      ['p1-rag','Retrieval and grounding at scale: chunking, re-ranking, citations, stale or conflicting sources'],
+      ['p1-lab','Lab 1: build a small Claude service with fallbacks by stop reason, a rate-limit-aware queue and retrieval with citations',1]
+    ]},
+    {n:2,dates:'4 – 10 Dec',start:'2026-12-04',end:'2026-12-10',title:'Agent architecture, observability and incidents',weight:39,areas:[['Advanced Agent Architecture & Orchestration',17],['Observability & Production Monitoring',12],['Advanced Debugging & Incident Response',10]],items:[
+      ['p2-multi','Multi-agent orchestration: when a team of agents beats one agent, and what it costs'],
+      ['p2-durable','Durable execution: checkpoints, resumable sessions, tools that are safe to re-run after a crash (reading only)'],
+      ['p2-select','Choose the runtime at scale: Messages API loop, Agent SDK or Managed Agents'],
+      ['p2-memory','Context and memory architecture: compaction, context editing, memory stores, what to keep between sessions'],
+      ['p3-otel','Telemetry: OpenTelemetry spans for Claude calls and tools, request ids, token and cache usage per request'],
+      ['p3-alerts','Monitoring and alerts: refusal rate, stop-reason mix, p95 latency, cost per completed task'],
+      ['p3-traces','Trace analysis at scale: find the step where a multi-turn agent went wrong'],
+      ['p3-diagnose','Complex failure diagnosis: fix the cause, not the symptom (prompt, tool, context, model or infrastructure)'],
+      ['p3-incident','Incident response and learning loops: every incident becomes a new eval case'],
+      ['p3-lab','Lab 1, part 2: add tracing to your service, inject a failure, find it in the trace and write a short postmortem',1]
+    ]},
+    {n:3,dates:'11 – 17 Dec',start:'2026-12-11',end:'2026-12-17',title:'Evals, guardrails and security',weight:23,areas:[['Evaluation Engineering & Quality Assurance',12],['Runtime Guardrails & Production Security',11]],items:[
+      ['p4-design','Eval system design: golden sets, coverage of real traffic, regression gates in CI'],
+      ['p4-judge','LLM-as-judge: randomise answer order, calibrate against human labels, no gating power until agreement is good'],
+      ['p4-online','Online quality: sample production traffic, A/B comparisons, user signals'],
+      ['p4-lab','Lab 2: add a CI eval gate with a calibrated judge; turn your Week 2 incident into an eval case',1],
+      ['p5-guard','Runtime guardrails outside the model: allowlists, approval gates, scoped data access'],
+      ['p5-threat','Threats to agents: prompt injection through tools and documents, data exfiltration, adversarial test suites'],
+      ['p5-identity','Identity, secrets and audit: Workload Identity Federation, scoped keys, vaults, audit logs per agent'],
+      ['p5-lab','Lab 3: red-team your service with injected documents, then add an allowlist, an approval gate and an audit log',1]
+    ]},
+    {n:4,dates:'18 – 24 Dec',start:'2026-12-18',end:'2026-12-24',title:'Agent fleets, cost and latency, practice exam 1',weight:18,areas:[['Agent Fleet Operations for Software Delivery',10],['Cost & Latency Optimisation at Scale',8]],items:[
+      ['p6-fleet1','Light review: parallel coding agents in worktrees, and what an AI reviewer may approve vs what needs a human'],
+      ['p6-fleet2','Light review: CI and scheduled agents, headless permissions, organization-wide settings, shared skills and plugins'],
+      ['p6-cost','Cost architecture: caching, batching, model choice vs effort level, cost per completed task'],
+      ['p6-latency','Latency engineering: streaming, time to first token, cache hits, parallel calls, fast mode'],
+      ['p6-read','Read how a CI code-review agent can report its own cost and latency per run (replaces the old lab)'],
+      ['p7-practice1','Practice exam 1 under exam conditions (70 questions, 120 min); note every area below 70%',3]
+    ]},
+    {n:5,dates:'25 – 31 Dec',start:'2026-12-25',end:'2026-12-31',title:'Weak areas, practice exam 2, exam day',weight:0,areas:[],items:[
+      ['p7-restudy','Re-study your two weakest areas from practice exam 1'],
+      ['p7-samples','Redo the guide’s sample questions and explain why each wrong answer is wrong'],
+      ['p7-practice2','Practice exam 2 by 28 Dec',3],
+      ['p7-logistics','Check exam logistics: photo ID, and the online-proctoring system test or the route to the test centre'],
+      ['p7-rest','30 Dec: light review only, then rest',3],
+      ['p7-exam','31 Dec: take the exam',3]
+    ]}
+  ];
+  var EXAM_DATE=[2026,11,31];
+  var AREAS=[
+    ['Production Integration, Reliability & Knowledge Grounding',20,'gap','Gap','Running a Claude service in production is new if your Claude work is mostly in Claude Code'],
+    ['Advanced Agent Architecture & Orchestration',17,'','Partial','You use subagents and workflows; durable execution and memory design are new'],
+    ['Observability & Production Monitoring',12,'gap','Gap','Telemetry and alerts for LLM calls'],
+    ['Evaluation Engineering & Quality Assurance',12,'gap','Gap','Judge calibration and online measurement'],
+    ['Runtime Guardrails & Production Security',11,'','Partial','You already apply security rules and hooks; adversarial testing is new'],
+    ['Advanced Debugging & Incident Response',10,'','Partial','Debugging habits carry over; LLM-specific failure modes are new'],
+    ['Agent Fleet Operations for Software Delivery',10,'strong','Strong','You already run a team-wide AI workflow with shared skills, rules and review flows'],
+    ['Cost & Latency Optimisation at Scale',8,'','Partial','The Week 1 refresher covers the basics']
+  ];
+  var FACTS=[['Exam date','31 Dec 2026'],['Questions','70 (60 scored)'],['Time','120 min'],['Pass mark','720 / 1000'],['Fee','US$175'],['Retake wait','14 / 30 / 90 days']];
+  var OVERVIEW_TOP=[
+    ['The exam',[
+      ['New:','opened on 17 Nov 2026 on exam guide v1.0, so practice material is still scarce.'],
+      ['Questions:','70, of which 10 are unscored and not marked. Each is scenario-based and says how many answers to pick. One prep site says items show a live system with evidence such as a log or trace, so read the evidence first.'],
+      ['Scoring:','fixed, not curved. Your score report shows a percentage per area, but only the total decides pass or fail.'],
+      ['Retakes:','each costs the full $175. You wait 14, then 30, then 90 days, with at most 4 attempts in 12 months.'],
+      ['Renewal:','valid 12 months; renewal is free if done on time, through an unproctored assessment.'],
+      ['Who can take it:','Claude Partner Network members only, 18 or over, with a company email and photo ID. Pearson proctors it online or at a test centre, closed book.'],
+      ['Recommended experience:','you have built and deployed at least one tool-using agent in production and work with the Claude API and SDKs every day.']
+    ]],
+    ['The plan',[
+      ['Timeline:','five weeks, 27 Nov to 31 Dec, at about 12–15 hours a week.'],
+      ['Priorities:','production reliability, observability with debugging, and evals come first. They are your biggest gaps and more than half the exam.'],
+      ['Foundations:','you’re skipping the Developer Foundations exam. It isn’t a formal prerequisite, but the exam assumes its knowledge, so Week 1 opens with a refresher.'],
+      ['Labs:','three labs on one service: reliability fixes with tracing, an eval gate in CI with a calibrated judge, and a red-team test with guardrails. The durable-agent and CI code-review labs became reading tasks.'],
+      ['Your strongest area:','Agent Fleet Operations gets a light review only. Your team-wide AI workflow is close to what it tests.'],
+      ['Why take it:','evals, observability, guardrails, cost and incident handling are general production-engineering skills. They are what separates a demo from a system that ships.']
+    ]]
+  ];
+  var OVERVIEW_END=[
+    ['Things to know',[
+      ['Book now:','in mid-November some sources said Pearson had not yet listed CCDV-P, and slots around the holidays fill up. If 31 Dec isn’t available, take the nearest slot and shift Week 5.'],
+      ['One attempt this year:','a failed attempt costs another $175 plus a 14-day wait, so a retake would land in mid-January.'],
+      ['Use practice exam 1 as a checkpoint:','if you’re far below the pass mark on 24 Dec, moving the exam into January may beat paying for a likely fail. Check Pearson’s reschedule deadline when you book.'],
+      ['Partner Network:','sources disagree on whether a pass counts toward your company’s Partner Network tier.'],
+      ['Language:','one source says English and Japanese, another says English only.'],
+      ['Sources:','four prep sites agree on the weights; only one lists the individual skills, and the official guide wasn’t read for this plan.']
+    ]]
+  ];
+  var HOW='How this page works: ticks save about 1.5 seconds after you stop clicking, then the page reloads with your progress. The current week is highlighted by date. Only you can open this page unless you share it; people with view-only access see your progress but can’t tick.';
+  var TIPS=[
+    'The right answer treats the cause, not the symptom.',
+    'Retries on their own only add cost. Branch on why the request failed or stopped.',
+    'A prompt instruction is not a security boundary. Enforce controls outside the model.',
+    'An LLM judge earns gating power only after it agrees with human labels. A bigger judge model is not proof.',
+    'The exam assumes Developer Foundations knowledge, so don’t skip the Week 1 refresher.',
+    'Practice material is thin. Rely on the official guide’s sample questions.'
+  ];
+  var RESOURCES=[
+    ['Developer Foundations study plan (for the Week 1 refresher)','https://claude.ai/artifact/R5WkpsXA4Gey4vg78AacSd'],
+    ['Architect Foundations study plan','https://claude.ai/artifact/D632MthkgFqpQNbPNQNT5Q'],
+    ['Anthropic Partner Academy: CCDV-P prep path','https://anthropic-partners.skilljar.com/'],
+    ['Claude Developer Platform docs (errors, rate limits, batches, caching, Managed Agents)','https://platform.claude.com/docs'],
+    ['Claude Code and Agent SDK docs (settings, hooks, headless mode, GitHub Actions)','https://code.claude.com/docs'],
+    ['OpenTelemetry docs','https://opentelemetry.io/docs/'],
+    ['Model Context Protocol spec','https://modelcontextprotocol.io'],
+    ['Building effective agents','https://www.anthropic.com/engineering/building-effective-agents']
+  ];
+  var SOURCES=[
+    ['certmadeeasy: CCDV-P exam guide','https://certmadeeasy.com/claude-certification/certified-developer-professional'],
+    ['Velza: the new CCDV-P exam','https://www.velza.com/blog/ccdv-p-new-exam-guide/'],
+    ['Preporato: what is CCDV-P','https://preporato.com/blog/what-is-claude-developer-professional-ccdv-p'],
+    ['DEV: preparing for CCDV-P','https://dev.to/mikeee_27d08bbd44b005cd8c/ccdv-p-exam-how-im-preparing-for-the-claude-certified-developer-professional-9ji']
+  ];
+  var FONTS='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap';
+  var FALLBACK_RESET=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+  var STASH='ccdvp-pending';
+  var RO_CODES=['not_writer','not_granted','consent_required','capability_disabled','capability_removed','not_declared'];
+  var STATUS={connecting:'Connecting…',saved:'All progress saved',pending:'Unsaved ticks…',saving:'Saving…',conflict:'Plan changed elsewhere. Reloading…',readonly:'View only',nosave:'Saving isn’t available in this view',slow:'Saving too often. Trying again shortly',failed:'Couldn’t save. Tick a box again to retry'};
+  var TAGS={1:['Lab',''],2:['Refresher','ref'],3:['Key date','key']};
+
+  var VALID={};
+  WEEKS.forEach(function(w){w.items.forEach(function(it){VALID[it[0]]=true;});});
+  function clean(d){var o={};if(d&&typeof d==='object'){for(var k in d){if(VALID[k]&&d[k]===true)o[k]=true;}}return o;}
+  function same(a,b){var k;for(k in a){if(!b[k])return false;}for(k in b){if(!a[k])return false;}return true;}
+  function readState(){try{return clean(JSON.parse(document.getElementById('state').textContent).done);}catch(e){return {};}}
+  function getStash(){try{var v=sessionStorage.getItem(STASH);return v?JSON.parse(v):null;}catch(e){return null;}}
+  function setStash(o){try{sessionStorage.setItem(STASH,JSON.stringify(o));}catch(e){}}
+  function clearStash(){try{sessionStorage.removeItem(STASH);}catch(e){}}
+  function day(iso){var p=iso.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  function today(){var t=new Date();t.setHours(0,0,0,0);return t;}
+  function countdown(){
+    var d=Math.round((new Date(EXAM_DATE[0],EXAM_DATE[1],EXAM_DATE[2])-today())/86400000);
+    return d>1?d+' days to the exam':d===1?'1 day to the exam':d===0?'Exam day':'Exam date has passed';
+  }
+
+  var saved=readState();
+  var done=Object.assign({},saved);
+  var tries=0, dirty=false, readOnly=false, inFlight=false, retried=false, saveTimer=null, waitConnect=false;
+  var art;
+  var st=getStash();
+  if(st&&st.done){
+    var sd=clean(st.done);
+    if(same(sd,saved)||(st.tries||0)>=3){clearStash();}
+    else{done=sd;tries=st.tries||0;dirty=true;}
+  }
+
+  function h(tag,props,kids){
+    var el=document.createElement(tag);
+    if(props){for(var k in props){var v=props[k];if(v==null||v===false)continue;
+      if(k==='class')el.className=v;else if(k==='text')el.textContent=v;else if(k==='rich')rich(el,v);
+      else if(k.slice(0,2)==='on')el.addEventListener(k.slice(2),v);else el.setAttribute(k,v===true?'':v);}}
+    (kids||[]).forEach(function(c){if(c==null)return;el.appendChild(typeof c==='string'?document.createTextNode(c):c);});
+    return el;
+  }
+  function rich(el,text){text.split('`').forEach(function(p,i){if(!p)return;el.appendChild(i%2?h('code',{text:p}):document.createTextNode(p));});}
+
+  var refs={weeks:[]};
+  function render(){
+    var app=document.getElementById('app');
+    var total=0;WEEKS.forEach(function(w){total+=w.items.length;});
+    var now=today();
+    refs.count=h('span',{class:'prog-count'});
+    refs.status=h('span',{class:'status',role:'status'});
+    refs.fill=h('div',{class:'bar-fill'});
+    refs.cov=h('strong');
+    refs.total=total;
+    var header=h('header',{class:'top'},[
+      h('p',{class:'eyebrow',text:'Claude Certified Developer · Professional'}),
+      h('h1',{text:'CCDV-P study plan'}),
+      h('p',{class:'lede',text:'Five weeks to the exam on 31 Dec 2026, at about 12–15 hours a week. Week 1 opens with a short refresher on the Developer Foundations basics the exam assumes. Tick tasks as you finish them; progress saves to this page.'}),
+      h('div',{class:'progress'},[
+        h('div',{class:'prog-row'},[refs.count,refs.status]),
+        h('div',{class:'bar','aria-hidden':'true'},[refs.fill]),
+        h('p',{class:'coverage'},[h('span',null,['Exam weight covered: ',refs.cov]),h('span',null,[h('strong',{text:countdown()})])])
+      ])
+    ]);
+    var facts=h('dl',{class:'facts'},FACTS.map(function(f){return h('div',{class:'fact'},[h('dt',{text:f[0]}),h('dd',{text:f[1]})]);}));
+    var areas=h('section',{class:'section'},[
+      h('h3',{text:'Exam areas and your starting point'}),
+      h('ul',{class:'areas'},AREAS.map(function(a){
+        return h('li',{class:'area'},[
+          h('span',{class:'area-name',text:a[0]}),
+          h('span',{class:'area-w',text:a[1]+'%'}),
+          h('div',{class:'area-bar','aria-hidden':'true'},[h('span',{style:'width:'+(a[1]/20*100)+'%'})]),
+          h('div',{class:'area-note'},[h('span',{class:'pill'+(a[2]?' '+a[2]:''),text:a[3]}),h('span',{text:a[4]})])
+        ]);
+      }))
+    ]);
+    var weeks=h('section',{class:'weeks'},WEEKS.map(function(w){
+      var count=h('span',{class:'week-count'});
+      var isNow=now>=day(w.start)&&now<=day(w.end);
+      var label='Week '+w.n+' · '+w.dates+(w.weight?' · '+w.weight+'% of exam':'');
+      var sec=h('article',{class:'week'+(isNow?' current':''),'aria-labelledby':'wk-'+w.n},[
+        h('div',{class:'week-head'},[h('span',{class:'week-no'},[label,isNow?h('span',{class:'now',text:'This week'}):null]),count,h('h2',{id:'wk-'+w.n,text:w.title})]),
+        w.areas.length?h('div',{class:'chips'},w.areas.map(function(a){return h('span',{class:'chip'},[a[0],h('b',{text:a[1]+'%'})]);})):null,
+        h('ul',{class:'items'},w.items.map(function(it){
+          var id='cb-'+it[0];
+          var input=h('input',{type:'checkbox',id:id,'data-id':it[0],onchange:onToggle});
+          input.checked=!!done[it[0]];
+          var t=TAGS[it[2]];
+          var tag=t?h('span',{class:'tag'+(t[1]?' '+t[1]:''),text:t[0]}):null;
+          var text=h('span',{class:'item-text'},[tag,h('span',{rich:it[1]})]);
+          return h('li',{class:done[it[0]]?'done':null},[h('label',{class:'item','for':id},[input,text])]);
+        }))
+      ]);
+      refs.weeks.push({w:w,el:sec,count:count});
+      return sec;
+    }));
+    function groupSection(g){
+      return h('section',{class:'section'},[h('h3',{text:g[0]}),h('ul',{class:'list'},g[1].map(function(t){
+        return typeof t==='string'?h('li',{rich:t}):h('li',null,[h('strong',{text:t[0]}),' ',h('span',{rich:t[1]})]);
+      }))]);
+    }
+    var overview=h('div',{class:'overview'},OVERVIEW_TOP.map(groupSection));
+    var tips=h('section',{class:'section'},[h('h3',{text:'Exam tips'}),h('ul',{class:'list'},TIPS.map(function(t){return h('li',{rich:t});}))]);
+    var res=h('section',{class:'section'},[h('h3',{text:'Resources'}),h('ul',{class:'list'},RESOURCES.map(function(r){return h('li',null,[h('a',{href:r[1],target:'_blank',rel:'noopener',text:r[0]})]);}))]);
+    var foot=h('footer',{class:'foot'},[
+      h('p',{text:HOW}),
+      h('p',{text:'Domain weights, skills and exam format come from third-party prep sites, not Anthropic’s own guide. Check them in the Partner Academy before you book.'}),
+      h('ul',null,SOURCES.map(function(s){return h('li',null,[h('a',{href:s[1],target:'_blank',rel:'noopener',text:s[0]})]);}))
+    ]);
+    app.appendChild(h('main',{class:'wrap'},[header,facts,overview,areas,weeks].concat(OVERVIEW_END.map(groupSection),[tips,res,foot])));
+  }
+
+  function updateCounts(){
+    var n=0,cov=0;
+    refs.weeks.forEach(function(r){
+      var d=0;r.w.items.forEach(function(it){if(done[it[0]])d++;});
+      n+=d;cov+=r.w.weight*d/r.w.items.length;
+      r.count.textContent=d+' / '+r.w.items.length;
+      r.el.classList.toggle('complete',d===r.w.items.length);
+    });
+    refs.count.textContent=n+' of '+refs.total+' tasks done';
+    refs.fill.style.width=(n/refs.total*100)+'%';
+    refs.cov.textContent=Math.round(cov)+'%';
+  }
+  function setStatus(s){refs.status.textContent=STATUS[s];refs.status.setAttribute('data-s',s);}
+  function setInputs(disabled){Array.prototype.forEach.call(document.querySelectorAll('.item input'),function(i){i.disabled=disabled;});}
+  function syncInputs(){Array.prototype.forEach.call(document.querySelectorAll('.item input'),function(i){var id=i.getAttribute('data-id');i.checked=!!done[id];i.closest('li').classList.toggle('done',!!done[id]);});}
+
+  function onToggle(e){
+    if(readOnly||inFlight){e.target.checked=!e.target.checked;return;}
+    var id=e.target.getAttribute('data-id');
+    if(e.target.checked)done[id]=true;else delete done[id];
+    e.target.closest('li').classList.toggle('done',e.target.checked);
+    updateCounts();
+    dirty=!same(done,saved);
+    retried=false;
+    if(saveTimer){clearTimeout(saveTimer);saveTimer=null;}
+    if(!dirty){setStatus(art===null?'nosave':'saved');clearStash();return;}
+    if(art===null){setStatus('nosave');return;}
+    setStatus('pending');
+    saveTimer=setTimeout(save,1500);
+  }
+
+  function buildDocument(){
+    var resetEl=document.head&&document.head.querySelector('style');
+    var reset=resetEl&&/safe-area-inset/.test(resetEl.textContent)?resetEl.textContent:FALLBACK_RESET;
+    var json=JSON.stringify({done:done}).replace(/</g,'\\u003c');
+    return '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+reset+'</style></head><body>'+
+      '<title>CCDV-P Study Plan</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n'+
+      '<link rel="stylesheet" href="'+FONTS+'">\n'+
+      '<style id="app-style">'+document.getElementById('app-style').textContent+'</style>\n'+
+      '<div id="app"></div>\n'+
+      '<script type="application/json" id="state">'+json+'<\/script>\n'+
+      '<script id="app-script">'+document.getElementById('app-script').textContent+'<\/script>\n'+
+      '</body></html>';
+  }
+
+  function goReadOnly(){
+    readOnly=true;dirty=false;done=Object.assign({},saved);clearStash();
+    syncInputs();updateCounts();setInputs(true);setStatus('readonly');
+  }
+
+  function save(){
+    saveTimer=null;
+    if(!dirty||readOnly||inFlight)return;
+    if(art===undefined){waitConnect=true;setStatus('saving');return;}
+    if(art===null){setStatus('nosave');return;}
+    inFlight=true;setInputs(true);setStatus('saving');
+    setStash({done:done,tries:tries+1});
+    art.publish(buildDocument()).then(function(){
+      setStatus('saved');
+    },function(err){
+      inFlight=false;setInputs(false);
+      var code=err&&err.code;
+      if(code==='conflict'){setStatus('conflict');setInputs(true);return;}
+      if(RO_CODES.indexOf(code)>=0){goReadOnly();return;}
+      if(code==='rate_limited'){setStatus('slow');saveTimer=setTimeout(save,30000);return;}
+      if(code==='too_large'||code==='invalid_content'||code==='transform_error'){clearStash();setStatus('failed');return;}
+      if(!retried){retried=true;setStatus('saving');saveTimer=setTimeout(save,2000+Math.random()*2000);return;}
+      retried=false;clearStash();setStatus('failed');
+    });
+  }
+
+  render();
+  updateCounts();
+  setStatus(dirty?'pending':'connecting');
+
+  var useP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('artifact'):Promise.resolve(null);
+  useP.then(function(a){art=a||null;},function(){art=null;}).then(function(){
+    if(art===null){setStatus('nosave');return;}
+    if(dirty){if(waitConnect||!saveTimer){waitConnect=false;save();}else setStatus('pending');}
+    else setStatus('saved');
+  });
+})();
+</script>
+</body></html>

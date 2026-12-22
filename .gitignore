@@ -1,0 +1,10 @@
+# Personal data: never push (see CLAUDE.md, Privacy)
+docs/CV_details.pdf
+
+# Python env and caches
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Claude Code local state
+.claude/
